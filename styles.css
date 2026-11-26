@@ -94,18 +94,11 @@ img, svg { max-width: 100%; display: block; }
 }
 
 .logo-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: var(--blue-900);
-  color: var(--white);
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: -0.02em;
+  flex-shrink: 0;
 }
 
 .logo-text {
@@ -763,7 +756,7 @@ img, svg { max-width: 100%; display: block; }
 }
 
 .footer .logo-text { color: var(--white); }
-.footer .logo-mark { background: var(--white); color: var(--blue-900); }
+.footer .logo-mark { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); }
 
 .footer-inner {
   display: grid;

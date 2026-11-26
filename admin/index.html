@@ -23,7 +23,8 @@
     /* ── Header ── */
     .admin-header{background:var(--blue-900);color:var(--white);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:50}
     .admin-header h1{font-family:var(--display);font-weight:600;font-size:18px;display:flex;align-items:center;gap:10px}
-    .admin-header .logo-mark{display:inline-block;background:var(--white);color:var(--blue-900);font-family:var(--display);font-weight:800;padding:4px 8px;border-radius:5px;font-size:12px}
+    .logo-mark{display:inline-block;width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:4px}
+    .admin-header .logo-mark{width:26px;height:26px;border-radius:6px;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
     .header-right{display:flex;align-items:center;gap:14px}
     .header-time{font-size:12px;color:rgba(255,255,255,.6)}
     .logout-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:var(--white);padding:7px 16px;border-radius:8px;cursor:pointer;font-family:var(--body);font-size:12px;font-weight:500;transition:all .15s}
@@ -239,7 +240,7 @@
   <!-- Login Screen -->
   <div id="login-screen">
     <div class="admin-header">
-      <h1><span class="logo-mark">HJ</span> Admin Panel</h1>
+      <h1><img class="logo-mark" src="/logo-mark.png" alt="" width="34" height="34" /> Admin Panel</h1>
     </div>
     <div class="login-wrap">
       <div class="login-card">
@@ -258,7 +259,7 @@
   <!-- Admin Dashboard -->
   <div id="admin-dashboard" style="display:none">
     <div class="admin-header">
-      <h1><span class="logo-mark">HJ</span> Admin</h1>
+      <h1><img class="logo-mark" src="/logo-mark.png" alt="" width="34" height="34" /> Admin</h1>
       <div class="header-right">
         <span class="header-time" id="header-time"></span>
         <button class="logout-btn" onclick="adminLogout()">Logout</button>

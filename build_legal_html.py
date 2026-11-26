@@ -151,7 +151,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   <header class="nav">
     <div class="container nav-inner">
       <a href="/" class="logo">
-        <span class="logo-mark">HJ</span>
+        <img class="logo-mark" src="/logo-mark.png" alt="" width="34" height="34" />
         <span class="logo-text">HospiJunction</span>
       </a>
       <nav class="nav-links">
@@ -181,7 +181,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     <div class="container footer-inner">
       <div class="footer-brand">
         <div class="logo">
-          <span class="logo-mark">HJ</span>
+          <img class="logo-mark" src="/logo-mark.png" alt="" width="34" height="34" />
           <span class="logo-text">HospiJunction</span>
         </div>
         <p class="footer-tag">An Indian healthcare booking platform. We are a technology facilitator &mdash; not a healthcare provider. In a medical emergency, call <strong>108</strong>.</p>
@@ -259,7 +259,7 @@ HUB_TEMPLATE = """<!DOCTYPE html>
   <header class="nav">
     <div class="container nav-inner">
       <a href="/" class="logo">
-        <span class="logo-mark">HJ</span>
+        <img class="logo-mark" src="/logo-mark.png" alt="" width="34" height="34" />
         <span class="logo-text">HospiJunction</span>
       </a>
       <nav class="nav-links">
@@ -318,7 +318,7 @@ HUB_TEMPLATE = """<!DOCTYPE html>
     <div class="container footer-inner">
       <div class="footer-brand">
         <div class="logo">
-          <span class="logo-mark">HJ</span>
+          <img class="logo-mark" src="/logo-mark.png" alt="" width="34" height="34" />
           <span class="logo-text">HospiJunction</span>
         </div>
         <p class="footer-tag">An Indian healthcare booking platform. We are a technology facilitator &mdash; not a healthcare provider. In a medical emergency, call <strong>108</strong>.</p>
