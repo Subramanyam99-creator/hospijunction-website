@@ -377,3 +377,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; letter-sp
   .page-head { flex-wrap: wrap; }
   .sticky-actions { bottom: 64px; }
 }
+
+.check-required { border: 1.5px solid #FCD9A8; background: #FFFBEB; border-radius: 10px; padding: 12px; }
+.check-required.unticked { border-color: #F59E0B; }
+.check-required .req { color: var(--amber); font-weight: 700; }

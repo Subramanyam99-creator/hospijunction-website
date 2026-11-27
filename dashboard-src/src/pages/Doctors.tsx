@@ -376,7 +376,7 @@ function LeaveDialog({ doc, onClose, onSaved }: { doc: DoctorFull; onClose: () =
   const [date, setDate] = useState(today);
   const [start, setStart] = useState('09:00');
   const [end, setEnd] = useState('13:00');
-  const [cancel, setCancel] = useState(true);
+  const [cancel, setCancel] = useState(false); // must be ticked to save
   const [affected, setAffected] = useState(0);
   const [blocks, setBlocks] = useState<Break[]>([]);
   const [busy, setBusy] = useState(false);
@@ -410,16 +410,17 @@ function LeaveDialog({ doc, onClose, onSaved }: { doc: DoctorFull; onClose: () =
 
   const save = async () => {
     setErr(null);
+    if (!cancel) { setErr('Please tick "Cancel booked appointments" to save.'); return; }
     setBusy(true);
     try {
       if (mode === 'full') {
         if (!from || !to || from > to) throw new Error('End date must be on or after the start date.');
-        const n = await manage.setLeave(doc.id, from, to, reason, cancel);
+        const n = await manage.setLeave(doc.id, from, to, reason, true);
         toast(cancel && n > 0 ? `Leave set. ${n} appointment${n === 1 ? '' : 's'} cancelled and patients notified.` : 'Leave saved. Patients cannot book during this period.');
       } else {
         if (!isHHMM(start) || !isHHMM(end)) throw new Error('Please enter valid times.');
         if (start >= end) throw new Error('End time must be after start time.');
-        const n = await manage.setUnavailableHours(doc.id, date, start, end, reason, cancel);
+        const n = await manage.setUnavailableHours(doc.id, date, start, end, reason, true);
         toast(cancel && n > 0 ? `Hours blocked. ${n} appointment${n === 1 ? '' : 's'} cancelled and patients notified.` : 'These hours are now blocked for booking.');
       }
       onSaved();
@@ -436,7 +437,7 @@ function LeaveDialog({ doc, onClose, onSaved }: { doc: DoctorFull; onClose: () =
     <Dialog title={`Leave · ${doc.full_name}`} onClose={onClose} wide
       footer={<>
         <button className="btn btn-ghost" onClick={onClose}>Cancel</button>
-        <button className="btn btn-leave" disabled={busy} onClick={save}>{busy ? 'Saving…' : mode === 'full' ? 'Save leave' : 'Block these hours'}</button>
+        <button className="btn btn-leave" disabled={busy || !cancel} onClick={save}>{busy ? 'Saving…' : mode === 'full' ? 'Save leave' : 'Block these hours'}</button>
       </>}>
       {err && <div className="banner banner-error">{err}</div>}
       <div className="seg" role="tablist">
@@ -481,11 +482,14 @@ function LeaveDialog({ doc, onClose, onSaved }: { doc: DoctorFull; onClose: () =
 
       <div className="form" style={{ marginTop: 14 }}>
         <label><span>Reason (shown to patients)</span><input value={reason} onChange={(e) => setReason(e.target.value)} placeholder={mode === 'full' ? 'e.g. Conference, personal leave' : 'e.g. Surgery, meeting'} /></label>
-        <label className="check">
+        <label className={`check check-required${cancel ? '' : ' unticked'}`}>
           <input type="checkbox" checked={cancel} onChange={(e) => setCancel(e.target.checked)} />
-          <span>Cancel booked appointments in this period and notify patients{affected > 0 && <b> ({affected} affected)</b>}</span>
+          <span>
+            Cancel booked appointments in this period and notify patients <b className="req">(required)</b>
+            {affected > 0 && <b> · {affected} appointment{affected === 1 ? '' : 's'} affected</b>}
+          </span>
         </label>
-        {affected > 0 && !cancel && <div className="banner banner-warn">{affected} existing booking{affected === 1 ? '' : 's'} will stay. Contact those patients yourself.</div>}
+        {!cancel && <div className="banner banner-warn">Tick this box to save. Patients must be told when their doctor is not available.</div>}
       </div>
     </Dialog>
   );
