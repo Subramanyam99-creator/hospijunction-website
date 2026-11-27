@@ -994,3 +994,28 @@ img, svg { max-width: 100%; display: block; }
   }
   html { scroll-behavior: auto; }
 }
+/* Header: hospital Login + Register buttons (replaces the old dropdown) */
+.nav-btn { display: inline-block; padding: 8px 16px; line-height: 1.3; border-radius: 999px; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; transition: all .2s; }
+.nav-links a.nav-btn-ghost { color: var(--blue-900); border: 1.5px solid var(--border-2); background: var(--white); }
+.nav-links a.nav-btn-ghost:hover { border-color: var(--blue-700); color: var(--blue-700); }
+.nav-links a.nav-btn-solid { color: #fff; background: linear-gradient(135deg, var(--blue-700), var(--blue-900)); box-shadow: 0 2px 8px rgba(26,86,181,.25); }
+.nav-links a.nav-btn-solid:hover { color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(26,86,181,.35); }
+@media (max-width: 720px) {
+  .nav-btn { padding: 7px 12px; font-size: 13px; }
+}
+@media (max-width: 560px) {
+  .nav-links a.nav-btn { display: inline-block; margin-left: 6px; }
+  .nav-hide-sm { display: none; }
+  /* Phones: keep Login + Register in the header; the page body has the Play Store button. */
+  .nav-links a.nav-download { display: none; }
+}
+
+.nav-links a.nav-download { white-space: nowrap; }
+@media (max-width: 960px) {
+  .nav-hide-sm { display: none; }
+}
+@media (max-width: 768px) {
+  /* Search drops to its own full-width row under the logo and buttons. */
+  .nav .nav-inner { flex-wrap: wrap; row-gap: 8px; height: auto; min-height: 68px; padding-top: 10px; padding-bottom: 8px; }
+  .nav .nav-search-wrap { order: 3; flex-basis: 100%; max-width: 100%; margin: 0 0 4px; }
+}
