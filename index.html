@@ -420,8 +420,7 @@
     function initials(name) { return name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase(); }
 
     function waUrl(h) {
-      const citySlug = h.city ? slug(h.city) : '';
-      const link = 'https://www.hospijunction.com/hospitals/' + (citySlug || 'browse') + '/';
+      const link = 'https://www.hospijunction.com/book/' + slug(h.name) + '/';
       const msg = 'Book your appointment at *' + h.name + '*' + (h.city ? ', ' + h.city : '') + ' through HospiJunction.\n\n✅ Stable token number\n✅ No queue\n✅ ₹20 flat fee\n\nBook now: ' + link + '\n\nDownload app: https://play.google.com/store/apps/details?id=com.hospijunction.app';
       return 'https://wa.me/?text=' + encodeURIComponent(msg);
     }
@@ -429,8 +428,7 @@
     function copyLink(btn, name) {
       // We need the hospital's city — look it up from cached list
       const h = allHospitals && allHospitals.find(x => x.name === name);
-      const citySlug = h && h.city ? slug(h.city) : '';
-      const url = 'https://www.hospijunction.com/hospitals/' + (citySlug || 'browse') + '/';
+      const url = 'https://www.hospijunction.com/book/' + slug(h ? h.name : name) + '/';
       navigator.clipboard.writeText(url).then(() => {
         btn.classList.add('copied');
         btn.textContent = 'Copied!';
@@ -455,11 +453,12 @@
       if (allDoctors) return allDoctors;
       const { data, error } = await sb
         .from('doctors')
-        .select('id, full_name, specialization, qualification, experience_years, consultation_fee, photo_url, hospital_id')
+        .select('id, full_name, specialization, qualification, experience_years, consultation_fee, avatar_url, photo_url, hospital_id')
         .eq('is_active', true)
         .order('full_name');
       if (error) throw error;
-      allDoctors = data || [];
+      // The app saves doctor photos in avatar_url (photo_url is the old field).
+      allDoctors = (data || []).map(d => ({ ...d, photo_url: d.avatar_url || d.photo_url }));
       return allDoctors;
     }
 
@@ -477,8 +476,7 @@
       if (hospitals.length > 0) {
         html += '<div class="sr-section-label">Hospitals (' + hospitals.length + ')</div>';
         hospitals.forEach(h => {
-          const citySlug = h.city ? slug(h.city) : '';
-          const cityUrl = citySlug ? '/hospitals/' + citySlug + '/' : '/hospitals/';
+          const cityUrl = '/book/?h=' + encodeURIComponent(slug(h.name));
           html += '<div class="sr-card">';
           html += h.logo_url
             ? '<img src="' + escH(h.logo_url) + '" alt="' + escH(h.name) + '" class="sr-logo" loading="lazy" />'
@@ -499,8 +497,7 @@
         html += '<div class="sr-section-label">Doctors (' + doctors.length + ')</div>';
         doctors.forEach(d => {
           const hosp = allHospitals ? allHospitals.find(h => h.id === d.hospital_id) : null;
-          const citySlug = hosp && hosp.city ? slug(hosp.city) : '';
-          const cityUrl = citySlug ? '/hospitals/' + citySlug + '/' : '/hospitals/';
+          const cityUrl = hosp ? '/book/?h=' + encodeURIComponent(slug(hosp.name)) : '/hospitals/';
           html += '<div class="sr-card">';
           html += d.photo_url
             ? '<img src="' + escH(d.photo_url) + '" alt="' + escH(d.full_name) + '" class="sr-logo" style="border-radius:50%" loading="lazy" />'
@@ -572,8 +569,7 @@
           } else {
             let html = '';
             filteredH.forEach(h => {
-              const citySlug = h.city ? slug(h.city) : '';
-              const link = citySlug ? '/hospitals/' + citySlug + '/' : '/hospitals/';
+              const link = '/book/?h=' + encodeURIComponent(slug(h.name));
               html += '<a href="' + link + '" class="nr-item">'
                 + (h.logo_url ? '<img src="' + escH(h.logo_url) + '" alt="" class="nr-logo" />' : '<div class="nr-logo-ph">' + initials(h.name) + '</div>')
                 + '<div class="nr-info"><h4>' + escH(h.name) + ' <span class="sr-tag">Hospital</span></h4>'
@@ -581,8 +577,7 @@
             });
             filteredD.forEach(d => {
               const hosp = allHospitals.find(h => h.id === d.hospital_id);
-              const citySlug = hosp && hosp.city ? slug(hosp.city) : '';
-              const link = citySlug ? '/hospitals/' + citySlug + '/' : '/hospitals/';
+              const link = hosp ? '/book/?h=' + encodeURIComponent(slug(hosp.name)) : '/hospitals/';
               html += '<a href="' + link + '" class="nr-item">'
                 + (d.photo_url ? '<img src="' + escH(d.photo_url) + '" alt="" class="nr-doc-photo" />' : '<div class="nr-doc-badge">' + initials(d.full_name) + '</div>')
                 + '<div class="nr-info"><h4>' + escH(d.full_name) + ' <span class="sr-tag">Doctor</span></h4>'

@@ -256,8 +256,8 @@
             <div class="doctors-strip">
               ${hospDocs.map(d => `
                 <div class="doc-card">
-                  ${d.photo_url
-                    ? `<img src="${escapeHtml(d.photo_url)}" alt="${escapeHtml(d.full_name)}" class="doc-photo" loading="lazy" />`
+                  ${(d.avatar_url || d.photo_url)
+                    ? `<img src="${escapeHtml(d.avatar_url || d.photo_url)}" alt="${escapeHtml(d.full_name)}" class="doc-photo" loading="lazy" />`
                     : `<div class="doc-photo-placeholder">${escapeHtml(d.full_name.split(' ').map(w=>w[0]).join('').substring(0,2))}</div>`}
                   <div class="doc-info">
                     <h4>${escapeHtml(d.full_name)}</h4>
@@ -353,7 +353,7 @@
         const hospitalIds = hospitals.map(h => h.id);
         const { data: doctors } = await sb
           .from('doctors')
-          .select('id, hospital_id, full_name, specialization, qualification, experience_years, consultation_fee, languages, photo_url')
+          .select('id, hospital_id, full_name, specialization, qualification, experience_years, consultation_fee, languages, avatar_url, photo_url')
           .eq('is_active', true)
           .in('hospital_id', hospitalIds)
           .order('full_name');

@@ -223,7 +223,7 @@
         // Fetch doctors
         const { data: doctors } = await sb
           .from('doctors')
-          .select('id, full_name, specialization, qualification, experience_years, consultation_fee, languages, photo_url, rating')
+          .select('id, full_name, specialization, qualification, experience_years, consultation_fee, languages, avatar_url, photo_url, rating')
           .eq('hospital_id', hospital.id)
           .eq('is_active', true)
           .order('full_name');
@@ -339,8 +339,8 @@
           doctors.forEach(d => {
             html += `
               <div class="doc-card">
-                ${d.photo_url
-                  ? `<img src="${escapeHtml(d.photo_url)}" alt="${escapeHtml(d.full_name)}" class="doc-photo" loading="lazy" />`
+                ${(d.avatar_url || d.photo_url)
+                  ? `<img src="${escapeHtml(d.avatar_url || d.photo_url)}" alt="${escapeHtml(d.full_name)}" class="doc-photo" loading="lazy" />`
                   : `<div class="doc-photo-placeholder">${getInitials(d.full_name)}</div>`}
                 <div class="doc-info">
                   <h3>${escapeHtml(d.full_name)}</h3>
