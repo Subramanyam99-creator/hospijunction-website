@@ -1,23 +1,13 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './auth';
 import Layout from './components/Layout';
-import { Icon, UiProvider } from './components/ui';
+import { UiProvider } from './components/ui';
 import Appointments from './pages/Appointments';
 import { Login, Pending, SetPassword } from './pages/Login';
 import Queue from './pages/Queue';
-
-function ComingSoon({ title, what }: { title: string; what: string }) {
-  return (
-    <div className="page">
-      <header className="page-head"><h1>{title}</h1></header>
-      <div className="empty">
-        <div className="empty-icon"><Icon name="settings" size={36} /></div>
-        <h3>Coming to the website soon</h3>
-        <p>{what} You can do this in the HospiJunction app today.</p>
-      </div>
-    </div>
-  );
-}
+import { DoctorDetail, DoctorForm, DoctorsList } from './pages/Doctors';
+import Schedule from './pages/Schedule';
+import { SettingsHome, SettingsSection } from './pages/Settings';
 
 function Gate() {
   const { state } = useAuth();
@@ -32,8 +22,13 @@ function Gate() {
         <Route element={<Layout />}>
           <Route path="/queue" element={<Queue />} />
           <Route path="/appointments" element={<Appointments />} />
-          <Route path="/doctors" element={<ComingSoon title="Doctors" what="Doctor details, schedules and leave are being added next." />} />
-          <Route path="/settings" element={<ComingSoon title="Settings" what="Hospital profile and settings are being added next." />} />
+          <Route path="/doctors" element={<DoctorsList />} />
+          <Route path="/doctors/new" element={<DoctorForm />} />
+          <Route path="/doctors/:id" element={<DoctorDetail />} />
+          <Route path="/doctors/:id/edit" element={<DoctorForm key="edit" />} />
+          <Route path="/doctors/:id/schedule" element={<Schedule />} />
+          <Route path="/settings" element={<SettingsHome />} />
+          <Route path="/settings/:section" element={<SettingsSection />} />
           <Route path="*" element={<Navigate to="/queue" replace />} />
         </Route>
       </Routes>
