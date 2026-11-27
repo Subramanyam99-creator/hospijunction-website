@@ -49,7 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const hospital = await api.getHospital();
       if (!hospital) {
         // Signed in, but not a hospital (e.g. a patient's Google account).
-        await supabase.auth.signOut();
+        await supabase.auth.signOut({ scope: 'local' });
         setState({ kind: 'signed_out', message: NOT_HOSPITAL });
         return;
       }
@@ -109,7 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await resolve(data.session);
     },
     async signOut() {
-      await supabase.auth.signOut();
+      await supabase.auth.signOut({ scope: 'local' });
       setState({ kind: 'signed_out' });
     },
     async refresh() {
