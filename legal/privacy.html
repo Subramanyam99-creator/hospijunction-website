@@ -42,9 +42,9 @@
 
   <article class="legal-article">
     <h1>Privacy Policy</h1>
-<p><strong>Last Updated: 30 May 2026</strong></p>
+<p><strong>Last Updated: 28 November 2026</strong></p>
 <p><strong>Univerin Private Limited</strong> ("HospiJunction," "we," "us") respects your privacy and is committed to protecting your personal data. This Privacy Policy explains what information we collect, why we collect it, how we use it, and your rights under India's <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong>.</p>
-<p>This policy applies to the HospiJunction mobile app and any related services.</p>
+<p>This policy applies to the HospiJunction mobile app, our website (hospijunction.com), the hospital dashboard, and any related services.</p>
 <hr />
 <h2>1. Who We Are</h2>
 <p>We are the Data Fiduciary for the personal data you provide to the Service. We can be reached at:</p>
@@ -52,13 +52,20 @@
 <h2>2. What Data We Collect</h2>
 <h3>2.1 Information You Provide Directly</h3>
 <p>When you sign up and use the Service, we collect:</p>
-<ul><li><strong>Identity data</strong>: Full name, date of birth, gender</li><li><strong>Contact data</strong>: Email address, mobile phone number</li><li><strong>Address data</strong>: City (for matching to nearby hospitals)</li><li><strong>Family member data</strong>: If you book on behalf of a family member, we store their name, age, gender, and relationship to you</li><li><strong>Health-related data</strong>: Symptoms or notes you optionally provide when booking</li><li><strong>Account credentials</strong>: Encrypted password (we never see your plain-text password)</li></ul>
+<ul><li><strong>Identity data</strong>: Full name, date of birth, gender</li><li><strong>Contact data</strong>: Email address, mobile phone number</li><li><strong>Address data</strong>: City (for matching to nearby hospitals)</li><li><strong>Family member data</strong>: If you book on behalf of a family member, we store their name, age, gender, and relationship to you</li><li><strong>Health-related data</strong>: Symptoms or notes you optionally provide when booking (see also Section 2.3 for health records added by hospitals)</li><li><strong>Account credentials</strong>: Encrypted password (we never see your plain-text password)</li></ul>
 <h3>2.2 Information Generated Through Use</h3>
 <ul><li><strong>Booking history</strong>: Hospitals, doctors, dates, times, and status of appointments</li><li><strong>Queue activity</strong>: Token numbers, check-in times</li><li><strong>Reviews and ratings</strong> you submit</li><li><strong>Device data</strong>: Device type, OS version, app version, push notification token</li><li><strong>Usage data</strong>: Screens visited, features used (used in aggregate for improving the Service)</li></ul>
-<h3>2.3 Payment Information</h3>
+<h3>2.3 Health Records Added by Hospitals (Vitals and Medical Records)</h3>
+<p>When you visit a hospital that uses HospiJunction, the hospital's staff may record health information about your visit in the hospital's part of the app. This can include:</p>
+<ul><li><strong>Vitals</strong>: blood pressure, pulse, temperature, oxygen level (SpO2), blood sugar, weight, height, breathing rate, and notes</li><li><strong>Medical records</strong>: prescriptions (medicine names, dose and timing), diagnosis or doctor's notes, and reports the hospital uploads (for example, photos or PDFs of lab reports)</li></ul>
+<p>These records are linked to your appointment, and to the family member the appointment was for, if any.</p>
+<p><strong>Who can see them</strong>: only the hospital that created the record, through its own staff login. Other hospitals on HospiJunction <strong>cannot</strong> see your vitals or medical records. HospiJunction staff do not look at them, except when strictly necessary to fix a technical problem or when required by law.</p>
+<p><strong>Our role</strong>: the hospital decides what to record and is responsible for these records as your treating healthcare provider. HospiJunction stores and protects them <strong>on the hospital's behalf</strong> (as its Data Processor) and does not use them for any other purpose. We never use health records for advertising, and we never sell them.</p>
+<p>To get a copy of your records, or to ask for a correction, contact the hospital that treated you. You can also write to <strong>privacy@hospijunction.com</strong> and we will help you reach the hospital.</p>
+<h3>2.4 Payment Information</h3>
 <p>Payments are processed through <strong>Razorpay</strong>. We do NOT see, store, or have access to your card numbers, UPI IDs, or bank details. Razorpay handles all payment data under their PCI-DSS-compliant infrastructure. We only receive a transaction ID and status (success/failure).</p>
-<h3>2.4 What We Do NOT Collect</h3>
-<ul><li>We do NOT collect medical records, prescriptions, or treatment details</li><li>We do NOT track your location in the background</li><li>We do NOT access your contacts, camera, or photos without your explicit action</li></ul>
+<h3>2.5 What We Do NOT Collect</h3>
+<ul><li>We do NOT ask you to upload your own medical records. Only the hospital that treats you can add vitals or medical records (see Section 2.3)</li><li>We do NOT track your location in the background</li><li>We do NOT access your contacts, camera, or photos without your explicit action</li></ul>
 <h2>3. How We Use Your Data</h2>
 <p>We use your data only for legitimate purposes, including:</p>
 <p>We do <strong>NOT</strong> sell your data to third parties. We do <strong>NOT</strong> use your data for unrelated advertising.</p>
@@ -68,28 +75,29 @@
 <p>When you book an appointment, the hospital receives:</p>
 <ul><li>Your name (or your family member's name)</li><li>Phone number</li><li>Age and gender</li><li>Selected appointment date and time</li><li>Symptoms or notes you provided (if any)</li></ul>
 <p>This is necessary for the hospital to provide the service. Hospitals are contractually bound to treat your data confidentially.</p>
+<p>Vitals and medical records stay with the hospital that created them. They are <strong>not</strong> shared with any other hospital.</p>
 <h3>4.2 With Service Providers (Processors)</h3>
 <p>We work with trusted vendors who help us operate the Service:</p>
-<ul><li><strong>Supabase</strong> (database and authentication) — based in the US, GDPR-compliant</li><li><strong>Razorpay</strong> (payment processing) — based in India, PCI-DSS-compliant</li><li><strong>Expo / Google Firebase</strong> (push notifications) — for sending notifications to your device</li><li><strong>Vercel / cloud hosting</strong> (website) — for our public website</li></ul>
+<ul><li><strong>Supabase</strong> (database, login, and secure file storage, including medical record files) — its servers may be located outside India</li><li><strong>Razorpay</strong> (payment processing) — based in India, PCI-DSS-compliant</li><li><strong>Expo / Google Firebase</strong> (push notifications, and some website sign-ins) — for sending notifications to your device</li><li><strong>Zoho ZeptoMail</strong> (email) — for sending booking, account and invoice emails</li><li><strong>GitHub Pages</strong> (website hosting) — for our public website</li></ul>
 <p>These vendors process your data on our behalf under strict confidentiality agreements.</p>
 <h3>4.3 With Authorities</h3>
 <p>We may disclose data if required by law, court order, or to prevent harm — but only the minimum necessary.</p>
 <h3>4.4 In Business Transfers</h3>
 <p>If HospiJunction is acquired or merged, your data may transfer to the new entity, who must honor this Privacy Policy.</p>
 <h2>5. How Long We Keep Your Data</h2>
-<ul><li><strong>Account data</strong>: Retained while your account is active. Deleted within 90 days of account deletion request.</li><li><strong>Booking history</strong>: Retained for up to 7 years to comply with Indian tax and accounting laws.</li><li><strong>Payment transaction records</strong>: 7 years (as required by RBI guidelines and tax laws).</li><li><strong>Customer support communications</strong>: 3 years.</li></ul>
+<ul><li><strong>Account data</strong>: Retained while your account is active. Deleted within 90 days of account deletion request.</li><li><strong>Booking history</strong>: Retained while your account is active and deleted when you delete your account, except the payment and invoice records below.</li><li><strong>Payment and GST invoice records</strong>: Kept for as long as Indian tax law requires (currently about 8 years).</li><li><strong>Vitals and medical records added by hospitals</strong>: Kept for <strong>3 years from your last visit</strong> to that hospital, because Indian medical regulations require hospitals to keep patient records for at least 3 years. They are then deleted automatically. If a record is needed for an ongoing legal case or complaint, it is kept until that is resolved. Deleting your HospiJunction account does not delete these records before the 3 years are over, because the hospital is legally required to keep them; until then, only that hospital can see them. If a hospital closes its HospiJunction account, that hospital's records are deleted from HospiJunction; the hospital remains responsible for keeping its own copy for as long as the law requires.</li><li><strong>Customer support communications</strong>: 3 years.</li></ul>
 <h2>6. How We Protect Your Data</h2>
 <p>We implement industry-standard security measures:</p>
-<ul><li><strong>Encryption in transit</strong>: TLS 1.2+ for all data sent between your device and our servers</li><li><strong>Encryption at rest</strong>: Database-level encryption via Supabase</li><li><strong>Access control</strong>: Only authorized personnel can access user data</li><li><strong>Row-Level Security (RLS)</strong> policies prevent users from seeing each other's data</li><li><strong>No plaintext passwords</strong>: All passwords are hashed using industry-standard algorithms</li></ul>
+<ul><li><strong>Encryption in transit</strong>: TLS 1.2+ for all data sent between your device and our servers</li><li><strong>Encryption at rest</strong>: Database-level encryption via Supabase</li><li><strong>Access control</strong>: Only authorized personnel can access user data</li><li><strong>Row-Level Security (RLS)</strong> policies prevent users from seeing each other's data, and stop one hospital from seeing another hospital's patients</li><li><strong>Medical record files</strong> are kept in private storage and can only be opened by the hospital that uploaded them, using short-lived secure links</li><li><strong>No plaintext passwords</strong>: All passwords are hashed using industry-standard algorithms</li></ul>
 <p>Despite these measures, no system is 100% secure. We will notify you of any breach affecting your data as required by the DPDP Act.</p>
 <h2>7. Your Rights Under the DPDP Act</h2>
 <p>As a Data Principal, you have the following rights:</p>
-<ol><li><strong>Right to access</strong> — Request a copy of personal data we hold about you</li><li><strong>Right to correction</strong> — Update or correct inaccurate information (also doable in-app via Profile)</li><li><strong>Right to erasure</strong> — Request deletion of your account and associated data</li><li><strong>Right to withdraw consent</strong> — For any processing based on consent</li><li><strong>Right to grievance redressal</strong> — File a complaint with our Grievance Officer (see Section 11)</li><li><strong>Right to nominate</strong> — Nominate someone to exercise your rights in case of your death or incapacity</li></ol>
+<ol><li><strong>Right to access</strong> — Request a copy of personal data we hold about you. For vitals and medical records, the hospital that treated you will provide the copy; we will help you reach them</li><li><strong>Right to correction</strong> — Update or correct inaccurate information (also doable in-app via Profile). Corrections to medical records are made by the hospital that created them</li><li><strong>Right to erasure</strong> — Request deletion of your account and associated data</li><li><strong>Right to withdraw consent</strong> — For any processing based on consent</li><li><strong>Right to grievance redressal</strong> — File a complaint with our Grievance Officer (see Section 11)</li><li><strong>Right to nominate</strong> — Nominate someone to exercise your rights in case of your death or incapacity</li></ol>
 <p>To exercise any of these rights, email us at <strong>privacy@hospijunction.com</strong>. We will respond within 30 days.</p>
 <h2>8. Children's Privacy</h2>
-<p>The Service is not designed for users under 18. Parents and guardians may book appointments for their children using the "Family Member" feature. If we learn that a user under 18 has created their own account, we will delete it.</p>
+<p>The Service is not designed for users under 18. Parents and guardians may book appointments for their children using the "Family Member" feature. If we learn that a user under 18 has created their own account, we will delete it. Vitals and medical records for a child are linked to the parent's or guardian's account and are protected in the same way as described in Section 2.3.</p>
 <h2>9. Cookies and Tracking</h2>
-<p>The mobile app does not use cookies. Our website (if applicable) may use essential cookies for functionality. We do not use advertising or tracking cookies.</p>
+<p>The mobile app does not use cookies. Our website uses only essential browser storage (for example, to keep a hospital signed in to its dashboard). We do not use advertising or tracking cookies.</p>
 <h2>10. International Data Transfers</h2>
 <p>Some of our service providers (such as Supabase) are based outside India. When data is transferred internationally, it is done so under appropriate safeguards as required by the DPDP Act.</p>
 <h2>11. Grievance Officer</h2>
