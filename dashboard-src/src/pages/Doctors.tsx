@@ -5,6 +5,7 @@ import { addDays, matchesSearch, todayISO, toLocalDateKey } from '../lib/format'
 import { formatLeaveRange, isHHMM, MAX_DOCTOR_SPECIALTIES } from '../lib/constants';
 import type { Break, DayStats, DoctorFull, DoctorInput } from '../lib/manageTypes';
 import { Avatar, Dialog, Icon, SearchBar, useUi } from '../components/ui';
+import TimeField, { displayTime12 } from '../components/TimeField';
 import { Empty } from './Queue';
 
 type Avail = 'inactive' | 'on_leave' | 'leave_scheduled' | 'active';
@@ -429,7 +430,7 @@ function LeaveDialog({ doc, onClose, onSaved }: { doc: DoctorFull; onClose: () =
   };
 
   const removeBlock = async (b: Break) => {
-    if (!(await confirm({ title: 'Remove blocked hours?', body: `This reopens ${b.start_time.slice(0, 5)}–${b.end_time.slice(0, 5)} on ${b.break_date} for booking. Already-cancelled appointments stay cancelled.`, confirm: 'Remove' }))) return;
+    if (!(await confirm({ title: 'Remove blocked hours?', body: `This reopens ${displayTime12(b.start_time.slice(0, 5))}–${displayTime12(b.end_time.slice(0, 5))} on ${b.break_date} for booking. Already-cancelled appointments stay cancelled.`, confirm: 'Remove' }))) return;
     try { await manage.removeHourBlock(b.id!); loadBlocks(); toast('Hours reopened'); } catch (e) { toast((e as Error).message, 'error'); }
   };
 
@@ -463,15 +464,15 @@ function LeaveDialog({ doc, onClose, onSaved }: { doc: DoctorFull; onClose: () =
         <div className="form">
           <div className="grid-3">
             <label><span>Date</span><input type="date" min={today} max={maxDate} value={date} onChange={(e) => setDate(e.target.value)} /></label>
-            <label><span>From</span><input type="time" value={start} onChange={(e) => setStart(e.target.value)} /></label>
-            <label><span>To</span><input type="time" value={end} onChange={(e) => setEnd(e.target.value)} /></label>
+            <TimeField label="From" value={start} onChange={setStart} />
+            <TimeField label="To" value={end} onChange={setEnd} />
           </div>
           {blocks.length > 0 && (
             <div>
               <div className="field-title">Already blocked</div>
               <ul className="block-list">
                 {blocks.map((b) => (
-                  <li key={b.id}><span>{b.break_date} · {b.start_time.slice(0, 5)}–{b.end_time.slice(0, 5)}{b.reason ? ` · ${b.reason}` : ''}</span>
+                  <li key={b.id}><span>{b.break_date} · {displayTime12(b.start_time.slice(0, 5))}–{displayTime12(b.end_time.slice(0, 5))}{b.reason ? ` · ${b.reason}` : ''}</span>
                     <button className="link" onClick={() => removeBlock(b)}>Remove</button></li>
                 ))}
               </ul>

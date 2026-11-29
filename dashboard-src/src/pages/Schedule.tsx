@@ -5,6 +5,7 @@ import { formatTime } from '../lib/format';
 import { DAYS, isHHMM, PATIENTS_PER_SLOT, SLOT_DURATIONS, toMin } from '../lib/constants';
 import type { Break, DayKey, DoctorFull, Schedule as Sched } from '../lib/manageTypes';
 import { Avatar, Dialog, Icon, useUi } from '../components/ui';
+import TimeField from '../components/TimeField';
 
 /** Bookable patients per day: same slot rule as the app's getAvailableSlots(). */
 function dayCapacity(s: Sched | undefined, brks: Break[]) {
@@ -138,8 +139,8 @@ function DayDialog({ doctorId, day, existing, existingBreaks, onClose, onSaved }
       {err && <div className="banner banner-error">{err}</div>}
       <div className="form">
         <div className="grid-2">
-          <label><span>Starts</span><input type="time" value={start} onChange={(e) => setStart(e.target.value)} /></label>
-          <label><span>Ends</span><input type="time" value={end} onChange={(e) => setEnd(e.target.value)} /></label>
+          <TimeField label="Starts" value={start} onChange={setStart} />
+          <TimeField label="Ends" value={end} onChange={setEnd} />
         </div>
         <div>
           <div className="field-title">Slot length</div>
@@ -154,9 +155,9 @@ function DayDialog({ doctorId, day, existing, existingBreaks, onClose, onSaved }
           {brks.length === 0 && <div className="muted small">No breaks.</div>}
           {brks.map((b, i) => (
             <div key={i} className="break-row">
-              <input type="time" value={b.start_time} onChange={(e) => setBrks(brks.map((x, j) => (j === i ? { ...x, start_time: e.target.value } : x)))} aria-label="Break start" />
+              <TimeField ariaLabel="Break start" value={b.start_time} onChange={(v) => setBrks(brks.map((x, j) => (j === i ? { ...x, start_time: v } : x)))} />
               <span>to</span>
-              <input type="time" value={b.end_time} onChange={(e) => setBrks(brks.map((x, j) => (j === i ? { ...x, end_time: e.target.value } : x)))} aria-label="Break end" />
+              <TimeField ariaLabel="Break end" value={b.end_time} onChange={(v) => setBrks(brks.map((x, j) => (j === i ? { ...x, end_time: v } : x)))} />
               <input value={b.reason || ''} placeholder="Reason (e.g. Lunch)" onChange={(e) => setBrks(brks.map((x, j) => (j === i ? { ...x, reason: e.target.value } : x)))} aria-label="Break reason" />
               <button type="button" className="icon-btn" onClick={() => setBrks(brks.filter((_, j) => j !== i))} aria-label="Remove break"><Icon name="trash" size={16} /></button>
             </div>
@@ -166,7 +167,7 @@ function DayDialog({ doctorId, day, existing, existingBreaks, onClose, onSaved }
           </button>
         </div>
         <div className="cap-preview">
-          <Icon name="users" size={18} /> {preview.slots} slots → up to <b>{preview.patients} patients</b> on {full}
+          <Icon name="users" size={18} /> <span>{preview.slots} slots → up to <b>{preview.patients} patients</b> on {full}</span>
         </div>
       </div>
     </Dialog>
