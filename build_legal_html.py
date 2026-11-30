@@ -205,7 +205,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>&copy; <span id="year">2026</span> HospiJunction. All rights reserved.</span>
+      <span>&copy; <span id="year">2026</span> Univerin Private Limited. All rights reserved. HospiJunction is a brand of Univerin Private Limited.</span>
       <span>Made in India</span>
     </div>
   </footer>
@@ -342,7 +342,7 @@ HUB_TEMPLATE = """<!DOCTYPE html>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>&copy; <span id="year">2026</span> HospiJunction. All rights reserved.</span>
+      <span>&copy; <span id="year">2026</span> Univerin Private Limited. All rights reserved. HospiJunction is a brand of Univerin Private Limited.</span>
       <span>Made in India</span>
     </div>
   </footer>
